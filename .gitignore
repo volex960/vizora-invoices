@@ -1,1 +1,3 @@
-# init
+db/data.sqlite
+db/*.sqlite
+.DS_Store
