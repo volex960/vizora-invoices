@@ -6,6 +6,9 @@ require __DIR__ . '/../inc/helpers.php';
 require __DIR__ . '/../inc/auth.php';
 date_default_timezone_set(vz_config()['timezone']);
 
+if (vz_users_count() === 0) {
+    redirect('setup.php');
+}
 if (auth_user()) {
     redirect('index.php');
 }

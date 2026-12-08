@@ -21,7 +21,7 @@ $checks = [
 <body>
 <main class="wrap page" style="max-width:760px">
   <h1>تثبيت VIZORA Invoices</h1>
-  <p class="muted">تحقق من المتطلبات، ثم افتح الموقع — قاعدة SQLite تُنشأ تلقائياً في أول فتح.</p>
+  <p class="muted">تحقق من المتطلبات، ثم افتح لوحة الإدارة — قاعدة SQLite تُنشأ تلقائياً في أول فتح، وتظهر شاشة إنشاء حساب الإدارة.</p>
   <div class="card">
     <table style="min-width:0"><tbody>
       <?php foreach ($checks as $c): ?>
@@ -38,8 +38,8 @@ $checks = [
   <div class="card">
     <h2 style="font-size:18px">الخطوات التالية</h2>
     <ol class="muted" style="padding-inline-start:20px">
-      <li>افتح <a href="index.php">صفحة الاستعلام</a> ثم <a href="admin/login.php">لوحة الإدارة</a> — المستخدم <code>admin</code> وكلمة المرور <code>admin123</code>.</li>
-      <li>غيّر كلمة المرور وبيانات الشركة من الإعدادات.</li>
+      <li>افتح <a href="admin/login.php">لوحة الإدارة</a> — في أول مرة تظهر شاشة <strong>إنشاء حساب الإدارة</strong>: اكتب اسم المستخدم وكلمة مرور من 8 أحرف على الأقل، وبعدها تدخل اللوحة مباشرة. لا يوجد مستخدم افتراضي ولا كلمة مرور جاهزة في الحزمة.</li>
+      <li>عدّل بيانات الشركة والرقم الضريبي من الإعدادات.</li>
       <li>أضف العملاء ثم أنشئ أول فاتورة.</li>
       <li>لوضع MySQL: استورد <code>db/schema.mysql.sql</code> واضبط <code>inc/config.php</code>.</li>
       <li><strong>احذف هذا الملف</strong> بعد الانتهاء.</li>

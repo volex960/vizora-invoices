@@ -75,11 +75,43 @@ function vz_install_sqlite(PDO $pdo): void
         $st->execute([$k, $v]);
     }
 
-    $st = $pdo->prepare('INSERT INTO customers (name, phone, email, tax_no, address, created_at) VALUES (?,?,?,?,?,?)');
-    $now = date('Y-m-d H:i:s');
-    $st->execute(['مؤسسة النور للمقاولات', '01001234567', 'noor@example.com', '200-111-222', 'طنطا، الغربية', $now]);
-    $st->execute(['مركز الشفاء الطبي', '01112223334', 'shefa@example.com', '200-333-444', 'المحلة الكبرى، الغربية', $now]);
+    // Demo customers are seeded only when VZ_DEMO_MODE is on (the hosted demo).
+    // A real installation starts empty: the buyer creates their own admin account
+    // from admin/setup.php on the first visit. No default user and no default
+    // password are ever shipped.
+    if (vz_demo_mode()) {
+        $st = $pdo->prepare('INSERT INTO customers (name, phone, email, tax_no, address, created_at) VALUES (?,?,?,?,?,?)');
+        $now = date('Y-m-d H:i:s');
+        $st->execute(['مؤسسة النور للمقاولات', '01001234567', 'noor@example.com', '200-111-222', 'طنطا، الغربية', $now]);
+        $st->execute(['مركز الشفاء الطبي', '01112223334', 'shefa@example.com', '200-333-444', 'المحلة الكبرى، الغربية', $now]);
+    }
+}
 
-    $pdo->prepare('INSERT INTO users (username, password_hash, display_name, created_at) VALUES (?,?,?,?)')
-        ->execute(['admin', password_hash('admin123', PASSWORD_DEFAULT), 'مدير الحسابات', $now]);
+function vz_demo_mode(): bool
+{
+    $v = getenv('VZ_DEMO_MODE');
+    return $v !== false && $v !== '' && $v !== '0';
+}
+
+function vz_users_count(): int
+{
+    try {
+        return (int) db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+/**
+ * Creates the very first admin account. Refuses when an account already exists,
+ * so it cannot be used to add users after setup.
+ */
+function vz_create_first_user(string $username, string $password, string $display): bool
+{
+    if (vz_users_count() > 0) {
+        return false;
+    }
+    db()->prepare('INSERT INTO users (username, password_hash, display_name, created_at) VALUES (?,?,?,?)')
+        ->execute([$username, password_hash($password, PASSWORD_DEFAULT), $display, date('Y-m-d H:i:s')]);
+    return true;
 }
